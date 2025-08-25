@@ -221,6 +221,60 @@ export default () =>
           assetFileNames: "assets/[name].[hash][extname]",
           chunkFileNames: "assets/[name].[hash].js",
           entryFileNames: "assets/[name].[hash].js",
+          manualChunks(id) {
+            if (!id.includes("node_modules")) {
+              return undefined;
+            }
+
+            // Editor-related heavy libs
+            if (
+              id.includes("prosemirror") ||
+              id.includes("@benrbray/prosemirror-math") ||
+              id.includes("y-prosemirror") ||
+              id.includes("y-indexeddb") ||
+              id.includes("yjs") ||
+              id.includes("markdown-it") ||
+              id.includes("refractor") ||
+              id.includes("katex") ||
+              id.includes("mermaid")
+            ) {
+              return "editor";
+            }
+
+            // Emoji + search data
+            if (
+              id.includes("emoji-mart") ||
+              id.includes("@emoji-mart/data") ||
+              id.includes("fuzzy-search")
+            ) {
+              return "emoji";
+            }
+
+            // Core UI libs
+            if (
+              id.includes("react-dom") ||
+              id.includes("react-router") ||
+              id.includes("react-refresh") ||
+              id.includes("mobx") ||
+              id.includes("styled-components")
+            ) {
+              return "react-vendor";
+            }
+
+            if (id.includes("@sentry")) {
+              return "sentry";
+            }
+
+            if (id.includes("@dnd-kit")) {
+              return "dnd";
+            }
+
+            if (id.includes("outline-icons")) {
+              return "icons";
+            }
+
+            return undefined;
+          },
         },
       },
     },

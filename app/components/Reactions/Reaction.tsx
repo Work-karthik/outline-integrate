@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import styled, { css } from "styled-components";
 import { s, hover } from "@shared/styles";
 import type { ReactionSummary } from "@shared/types";
-import { getEmojiId } from "@shared/utils/emoji";
 import User from "~/models/User";
 import { Emoji } from "~/components/Emoji";
 import Flex from "~/components/Flex";
@@ -44,7 +43,8 @@ const useTooltipContent = ({
     return;
   }
 
-  const transformedEmoji = `:${getEmojiId(emoji)}:`;
+  // Avoid importing heavy emoji dataset; use the emoji character directly
+  const transformedEmoji = emoji;
 
   switch (reactedUsers.length) {
     case 1: {
